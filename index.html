@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b1035">
+<title>Soul Walk | Register</title>
+<meta name="description" content="Register for Soul Walk at Collider, Sydney, 5 and 6 February 2027. Free seating.">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #120a26; color: #fff; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.45; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 0 16px 56px; }
+  header { text-align: center; padding: 44px 0 26px; }
+  .eyebrow { font: 700 11px Arial, sans-serif; letter-spacing: 5px; color: #f5c16c; }
+  h1 { font: 700 54px/1 Georgia, "Times New Roman", serif; letter-spacing: 8px; margin: 14px 0 0; }
+  .rule { width: 64px; height: 3px; background: #f5c16c; margin: 18px auto; }
+  .where { color: #cbbfe6; font-size: 15px; }
+  .where b { color: #fff; }
+  .where a { color: #f5c16c; }
+  .card { background: #1b1035; border: 1px solid #33255c; border-radius: 18px; padding: 22px 18px; }
+  h2 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #b9aed6; font-size: 14px; margin: 0 0 14px; }
+  label.f { display: block; font-size: 14px; color: #cbbfe6; margin: 16px 0 6px; }
+  label.f i { color: #8f83b3; font-style: normal; }
+  input[type=text], input[type=email], input[type=tel], select {
+    width: 100%; min-height: 50px; font-size: 17px; padding: 12px 14px; color: #fff; background: #120a26;
+    border: 1px solid #4a3a78; border-radius: 12px; }
+  input:focus, select:focus { outline: 2px solid #f5c16c; outline-offset: 1px; }
+  .sessions { display: grid; gap: 8px; }
+  .sess { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 10px 14px; border: 1px solid #4a3a78; border-radius: 12px; background: #120a26; cursor: pointer; }
+  .sess input { width: 20px; height: 20px; accent-color: #f5c16c; flex: none; }
+  .sess .n { flex: 1; font-size: 16px; }
+  .sess .l { font-size: 12px; color: #8fe3a8; white-space: nowrap; }
+  .sess.low .l { color: #f5c16c; }
+  .sess.full { opacity: .5; cursor: not-allowed; }
+  .sess.full .l { color: #ff8a8a; }
+  .sess:has(input:checked) { border-color: #f5c16c; background: #241646; }
+  .ack { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; font-size: 15px; color: #e6e0f5; cursor: pointer; }
+  .ack input { width: 22px; height: 22px; margin-top: 1px; accent-color: #f5c16c; flex: none; }
+  .trap { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+  button.go { width: 100%; min-height: 56px; margin-top: 22px; border: 0; border-radius: 14px; background: #f5c16c; color: #1b1035; font-size: 18px; font-weight: 800; letter-spacing: .5px; cursor: pointer; }
+  button.go[disabled] { opacity: .6; cursor: progress; }
+  #msg { margin-top: 14px; font-size: 15px; text-align: center; min-height: 22px; }
+  #msg.err { color: #ff9c9c; }
+  #msg.wait { color: #f5c16c; }
+  .ticket { background: #1b1035; border: 1px solid #33255c; border-radius: 18px; text-align: center; margin: 0 auto 18px; max-width: 360px; overflow: hidden; }
+  .ticket .top { padding: 26px 20px 6px; }
+  .ticket .ttl { font: 700 34px/1.05 Georgia, serif; letter-spacing: 6px; margin-top: 10px; }
+  .ticket .ses { font-size: 17px; font-weight: 700; margin-top: 14px; }
+  .ticket .adm { font-size: 14px; color: #f5c16c; margin-top: 4px; }
+  .ticket .qr { display: inline-block; background: #fff; border-radius: 14px; padding: 6px; margin: 16px 0 12px; }
+  .ticket .qr img { display: block; width: 220px; height: 220px; }
+  .ticket .id { font-size: 16px; font-weight: 700; letter-spacing: 2px; }
+  .ticket .by { font-size: 14px; color: #cbbfe6; margin: 4px 0 16px; }
+  .ticket .foot { border-top: 2px dashed #4a3a78; padding: 14px 18px 18px; font-size: 13px; color: #cbbfe6; }
+  .ticket .foot a { color: #f5c16c; }
+  .done-h { text-align: center; margin: 4px 0 18px; }
+  .done-h h2 { font-size: 24px; }
+  .done-h p { color: #cbbfe6; margin: 6px 0 0; font-size: 15px; }
+  footer { text-align: center; color: #7f739f; font-size: 12px; margin-top: 28px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">LIVE IN SYDNEY</div>
+    <h1>SOUL<br>WALK</h1>
+    <div class="rule"></div>
+    <div class="where"><b>Collider (Flex by ISPT)</b><br>477 Pitt Street, Haymarket NSW 2000<br>Friday 5 and Saturday 6 February 2027<br>
+      <a id="map" href="https://www.google.com/maps/search/?api=1&query=Collider+477+Pitt+Street+Haymarket+NSW+2000" target="_blank" rel="noopener">Open in Google Maps</a></div>
+  </header>
+
+  <form id="form" class="card" novalidate onsubmit="return send(event)">
+    <h2>Register for your tickets</h2>
+    <p class="sub">Free seating, first come, first served. One QR e-ticket per person, shown here and emailed to you.</p>
+
+    <label class="f" for="name">Full name</label>
+    <input id="name" type="text" autocomplete="name" maxlength="80" required>
+
+    <label class="f" for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required>
+
+    <label class="f" for="phone">Mobile / WhatsApp number <i>(optional)</i></label>
+    <input id="phone" type="tel" autocomplete="tel" maxlength="30">
+
+    <label class="f" id="sessLabel">Session</label>
+    <div id="sessions" class="sessions" role="radiogroup" aria-labelledby="sessLabel"><div class="sub">Loading sessions...</div></div>
+
+    <label class="f" for="qty">Number of tickets</label>
+    <select id="qty"></select>
+
+    <label class="ack"><input id="ack" type="checkbox"><span>I understand that seating is free seating, first come, first served.</span></label>
+
+    <div class="trap" aria-hidden="true"><label>Website <input id="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+    <button class="go" id="go" type="submit">Get my tickets</button>
+    <div id="msg" role="status"></div>
+  </form>
+
+  <section id="done" hidden>
+    <div class="done-h"><h2 id="doneTitle">You're in</h2><p id="doneSub"></p></div>
+    <div id="tickets"></div>
+    <div class="card" style="text-align:center">
+      <p class="sub" style="margin:0 0 12px">Keep this page open or take a screenshot. Each guest shows their own QR code at the door.</p>
+      <button class="go" style="margin-top:0" type="button" onclick="again()">Register another group</button>
+    </div>
+  </section>
+
+  <footer>Presented by ArtSpring International</footer>
+</div>
+
+<script>
+  // The Soul Walk registration sheet's web app. Registrations are stored in the organiser's Google Sheet.
+  var API = 'https://script.google.com/macros/s/AKfycbwU_cTAHakJmvBpMtBU4bpD9WrurcjSDzs0Djkd7KRU7Js2tRz-34VBZpwptIaCNGs/exec';
+  var info = null;
+  function $(id) { return document.getElementById(id); }
+
+  function api(body) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+
+  function say(cls, text) { $('msg').className = cls; $('msg').textContent = text; }
+
+  function loadInfo(keep) {
+    return api({ action: 'info' }).then(function (r) {
+      if (r.status !== 'ok') throw new Error(r.message || r.status);
+      info = r;
+      var chosen = keep ? picked() : '';
+      var box = $('sessions'); box.textContent = '';
+      r.sessions.forEach(function (s, i) {
+        var lab = document.createElement('label');
+        lab.className = 'sess' + (s.left <= 0 ? ' full' : s.left <= 20 ? ' low' : '');
+        var inp = document.createElement('input');
+        inp.type = 'radio'; inp.name = 'show'; inp.value = s.name; inp.disabled = s.left <= 0;
+        if (s.name === chosen && s.left > 0) inp.checked = true;
+        var n = document.createElement('span'); n.className = 'n'; n.textContent = s.name;
+        var l = document.createElement('span'); l.className = 'l';
+        l.textContent = s.left <= 0 ? 'Full' : s.left <= 20 ? s.left + ' left' : 'Available';
+        lab.appendChild(inp); lab.appendChild(n); lab.appendChild(l); box.appendChild(lab);
+      });
+      var q = $('qty'), was = q.value; q.textContent = '';
+      for (var k = 1; k <= r.maxTickets; k++) { var o = document.createElement('option'); o.value = k; o.textContent = k; q.appendChild(o); }
+      if (was) q.value = was;
+    }).catch(function () {
+      $('sessions').innerHTML = '<div class="sub">Could not load the sessions. Check your connection and reload this page.</div>';
+    });
+  }
+
+  function picked() { var r = document.querySelector('input[name=show]:checked'); return r ? r.value : ''; }
+
+  function send(ev) {
+    ev.preventDefault();
+    var body = { action: 'register', name: $('name').value.trim(), email: $('email').value.trim(), phone: $('phone').value.trim(),
+      show: picked(), qty: Number($('qty').value), ack: $('ack').checked, website: $('website').value };
+    if (body.name.length < 2) { say('err', 'Please enter your full name.'); $('name').focus(); return false; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)) { say('err', 'Please enter a valid email address.'); $('email').focus(); return false; }
+    if (!body.show) { say('err', 'Please choose a session.'); return false; }
+    if (!body.ack) { say('err', 'Please tick the free-seating acknowledgement.'); return false; }
+    $('go').disabled = true;
+    say('wait', 'Creating your tickets. This takes a few seconds...');
+    api(body).then(function (r) {
+      $('go').disabled = false;
+      if (r.status === 'ok') { showTickets(r, body.email); return; }
+      say('err', r.message || 'Something went wrong. Please try again.');
+      if (r.status === 'full') loadInfo(true);
+    }).catch(function () {
+      $('go').disabled = false;
+      say('err', 'We could not reach the booking system. Check your connection and try again. If you already received tickets by email, you do not need to register again.');
+    });
+    return false;
+  }
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+  function showTickets(r, email) {
+    var box = $('tickets'); box.textContent = '';
+    r.ids.forEach(function (id, i) {
+      var t = el('div', 'ticket');
+      var top = el('div', 'top');
+      top.appendChild(el('div', 'eyebrow', 'E-TICKET ' + (i + 1) + ' OF ' + r.ids.length));
+      top.appendChild(el('div', 'ttl', 'SOUL WALK'));
+      top.appendChild(el('div', 'ses', r.show));
+      top.appendChild(el('div', 'adm', 'Admits one · Free seating'));
+      var qr = el('div', 'qr'); var img = new Image();
+      img.alt = 'QR ticket ' + id; img.width = 220; img.height = 220;
+      img.src = 'https://quickchart.io/qr?size=440&margin=4&text=' + encodeURIComponent(id);
+      qr.appendChild(img); top.appendChild(qr);
+      top.appendChild(el('div', 'id', id));
+      top.appendChild(el('div', 'by', 'Booked by ' + r.name));
+      t.appendChild(top);
+      var foot = el('div', 'foot');
+      foot.appendChild(el('b', '', info ? info.venue : 'Collider')); foot.appendChild(el('br'));
+      foot.appendChild(document.createTextNode(info ? info.address : '')); foot.appendChild(el('br'));
+      foot.appendChild(document.createTextNode('This QR code admits one person and can be scanned once.'));
+      t.appendChild(foot);
+      box.appendChild(t);
+    });
+    $('doneTitle').textContent = r.ids.length > 1 ? 'You’re in. Here are your ' + r.ids.length + ' tickets' : 'You’re in. Here is your ticket';
+    $('doneSub').textContent = r.emailed
+      ? 'We have also emailed them to ' + email + '. Check your spam folder if you do not see the email.'
+      : 'We could not send the email to ' + email + ', so please screenshot this page now.';
+    $('form').hidden = true; $('done').hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  function again() {
+    $('done').hidden = true; $('form').hidden = false; say('', '');
+    $('ack').checked = false;
+    loadInfo(false);
+    window.scrollTo(0, 0);
+  }
+
+  loadInfo(false);
+</script>
+</body>
+</html>
