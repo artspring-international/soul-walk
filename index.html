@@ -25,7 +25,7 @@
     box-shadow: 0 0 0 3px rgba(250,247,206,.35), 0 0 22px 8px rgba(250,247,206,.45); }
   .artist { font-size: 19px; font-weight: 700; letter-spacing: 3px; color: #faf7ce; margin-top: 18px; }
   .tag { font-size: 18px; color: #faf7ce; letter-spacing: .5px; }
-  #poster { display: none; width: 100%; height: auto; border-radius: 0 0 16px 16px; }
+  #poster { display: none; width: 100%; height: auto; }   /* full width of the page, edge to edge */
   body.has-poster #poster { display: block; }
   body.has-poster .hero { display: none; }
 
@@ -84,9 +84,9 @@
 </style>
 </head>
 <body>
-<div class="wrap">
-  <img id="poster" src="poster.jpeg" alt="Soul Walk poster: Vicky Fung, an interactive music and mind experience. The Collider, 477 Pitt Street, Sydney. 5 February 2027, 7:00 to 8:30 PM. 6 February 2027, 3:00 to 4:30 PM and 6:00 to 7:30 PM. Exhibition opens 45 minutes before."
+<img id="poster" src="poster.jpeg" alt="Soul Walk poster: Vicky Fung, an interactive music and mind experience. The Collider, 477 Pitt Street, Sydney. 5 February 2027, 7:00 to 8:30 PM. 6 February 2027, 3:00 to 4:30 PM and 6:00 to 7:30 PM. Exhibition opens 45 minutes before."
        onload="document.body.classList.add('has-poster')" onerror="this.remove()">
+<div class="wrap">
 
   <header class="hero">
     <h1 class="title">S<span class="sun" aria-hidden="true"></span>UL<br>WALK</h1>
