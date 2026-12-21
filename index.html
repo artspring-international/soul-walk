@@ -64,9 +64,10 @@
   #msg.wait { color: #faf7ce; }
 
   .ticket { background: #3f5fa3; border: 1px solid #86a7de; border-radius: 18px; text-align: center; margin: 0 auto 18px; max-width: 360px; overflow: hidden; }
-  .ticket .top { padding: 26px 20px 6px; }
+  .ticket .banner { height: 160px; background: #6586c3 url(soul-walk-poster-NEW.jpeg) 0 16% / cover no-repeat; }
+  .ticket .top { padding: 16px 20px 6px; }
   .eyebrow { font: 700 11px Arial, sans-serif; letter-spacing: 5px; color: #faf7ce; }
-  .ticket .ttl { font: 400 40px/1.05 "Poiret One", "Century Gothic", Georgia, serif; letter-spacing: 6px; margin-top: 10px; color: #faf7ce; }
+  .ticket .ttl { font: 700 15px Arial, sans-serif; letter-spacing: 3px; margin-top: 10px; color: #fff; }
   .ticket .art { font-size: 13px; letter-spacing: 2px; font-weight: 700; margin-top: 6px; }
   .ticket .ses { font-size: 17px; font-weight: 700; margin-top: 14px; }
   .ticket .drs { font-size: 13px; color: #e3ecfb; margin-top: 2px; }
@@ -211,10 +212,10 @@
     var box = $('tickets'); box.textContent = '';
     r.ids.forEach(function (id, i) {
       var t = el('div', 'ticket');
+      t.appendChild(el('div', 'banner'));
       var top = el('div', 'top');
       top.appendChild(el('div', 'eyebrow', 'E-TICKET ' + (i + 1) + ' OF ' + r.ids.length));
-      top.appendChild(el('div', 'ttl', 'SOUL WALK'));
-      top.appendChild(el('div', 'art', 'VICKY FUNG'));
+      top.appendChild(el('div', 'ttl', 'SOUL WALK \u00b7 VICKY FUNG'));
       top.appendChild(el('div', 'ses', s.name.split(', ')[0] + ', ' + whenText(s)));
       if (s.doors) top.appendChild(el('div', 'drs', 'Exhibition opens ' + s.doors));
       top.appendChild(el('div', 'adm', 'Admits one \u00b7 Free seating'));
