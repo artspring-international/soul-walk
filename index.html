@@ -3,73 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1b1035">
-<title>Soul Walk | Register</title>
-<meta name="description" content="Register for Soul Walk at Collider, Sydney, 5 and 6 February 2027. Free seating.">
+<meta name="theme-color" content="#6586c3">
+<title>Soul Walk | Vicky Fung | Register</title>
+<meta name="description" content="Soul Walk by Vicky Fung, an interactive music and mind experience. The Collider, Sydney, 5 and 6 February 2027. Register for free tickets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: #120a26; color: #fff; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.45; }
+  html, body { margin: 0; background: #6586c3; color: #fff; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.45; }
+  body { background:
+    repeating-radial-gradient(circle at 105% 12%, rgba(143,220,247,0) 0 9px, rgba(143,220,247,.20) 9px 11px),
+    repeating-radial-gradient(circle at -10% 78%, rgba(143,220,247,0) 0 9px, rgba(143,220,247,.14) 9px 11px),
+    #6586c3; background-attachment: fixed; }
   .wrap { max-width: 520px; margin: 0 auto; padding: 0 16px 56px; }
-  header { text-align: center; padding: 44px 0 26px; }
-  .eyebrow { font: 700 11px Arial, sans-serif; letter-spacing: 5px; color: #f5c16c; }
-  h1 { font: 700 54px/1 Georgia, "Times New Roman", serif; letter-spacing: 8px; margin: 14px 0 0; }
-  .rule { width: 64px; height: 3px; background: #f5c16c; margin: 18px auto; }
-  .where { color: #cbbfe6; font-size: 15px; }
-  .where b { color: #fff; }
-  .where a { color: #f5c16c; }
-  .card { background: #1b1035; border: 1px solid #33255c; border-radius: 18px; padding: 22px 18px; }
-  h2 { font-size: 20px; margin: 0 0 4px; }
-  .sub { color: #b9aed6; font-size: 14px; margin: 0 0 14px; }
-  label.f { display: block; font-size: 14px; color: #cbbfe6; margin: 16px 0 6px; }
-  label.f i { color: #8f83b3; font-style: normal; }
+
+  /* Header drawn in the poster's style; replaced by the poster image when poster.jpg is in the site folder */
+  .hero { padding: 46px 4px 8px; }
+  .title { font: 400 76px/0.98 "Poiret One", "Century Gothic", "Avenir Next", Georgia, serif; letter-spacing: 6px; color: #faf7ce; margin: 0; }
+  .sun { display: inline-block; width: .74em; height: .74em; border-radius: 50%; background: #faf7ce; vertical-align: -0.04em; margin: 0 .05em;
+    box-shadow: 0 0 0 3px rgba(250,247,206,.35), 0 0 22px 8px rgba(250,247,206,.45); }
+  .artist { font-size: 19px; font-weight: 700; letter-spacing: 3px; color: #faf7ce; margin-top: 18px; }
+  .tag { font-size: 18px; color: #faf7ce; letter-spacing: .5px; }
+  #poster { display: none; width: 100%; height: auto; border-radius: 0 0 16px 16px; }
+  body.has-poster #poster { display: block; }
+  body.has-poster .hero { display: none; }
+
+  .facts { margin: 22px 4px 22px; font-size: 16px; color: #fff; }
+  .facts b { color: #faf7ce; letter-spacing: 1px; }
+  .facts a { color: #faf7ce; }
+  .facts .row { margin-top: 8px; }
+
+  .card { background: #3f5fa3; border: 1px solid #86a7de; border-radius: 18px; padding: 22px 18px; }
+  h2 { font-size: 21px; margin: 0 0 4px; color: #faf7ce; }
+  .sub { color: #e3ecfb; font-size: 14.5px; margin: 0 0 14px; }
+  label.f { display: block; font-size: 14.5px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
+  label.f i { color: #d5e2f7; font-style: normal; font-weight: 400; }
   input[type=text], input[type=email], input[type=tel], select {
-    width: 100%; min-height: 50px; font-size: 17px; padding: 12px 14px; color: #fff; background: #120a26;
-    border: 1px solid #4a3a78; border-radius: 12px; }
-  input:focus, select:focus { outline: 2px solid #f5c16c; outline-offset: 1px; }
+    width: 100%; min-height: 50px; font-size: 17px; padding: 12px 14px; color: #1d2f57; background: #fff;
+    border: 1px solid #86a7de; border-radius: 12px; }
+  input:focus, select:focus { outline: 3px solid #faf7ce; outline-offset: 1px; }
   .sessions { display: grid; gap: 8px; }
-  .sess { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 10px 14px; border: 1px solid #4a3a78; border-radius: 12px; background: #120a26; cursor: pointer; }
-  .sess input { width: 20px; height: 20px; accent-color: #f5c16c; flex: none; }
-  .sess .n { flex: 1; font-size: 16px; }
-  .sess .l { font-size: 12px; color: #8fe3a8; white-space: nowrap; }
-  .sess.low .l { color: #f5c16c; }
-  .sess.full { opacity: .5; cursor: not-allowed; }
-  .sess.full .l { color: #ff8a8a; }
-  .sess:has(input:checked) { border-color: #f5c16c; background: #241646; }
-  .ack { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; font-size: 15px; color: #e6e0f5; cursor: pointer; }
-  .ack input { width: 22px; height: 22px; margin-top: 1px; accent-color: #f5c16c; flex: none; }
+  .sess { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px; border: 1px solid #86a7de; border-radius: 12px; background: #35539a; cursor: pointer; }
+  .sess input { width: 20px; height: 20px; accent-color: #faf7ce; flex: none; }
+  .sess .n { flex: 1; }
+  .sess .n b { display: block; font-size: 16.5px; }
+  .sess .n span { display: block; font-size: 13.5px; color: #e3ecfb; }
+  .sess .l { font-size: 12.5px; color: #b9f3cf; white-space: nowrap; font-weight: 600; }
+  .sess.low .l { color: #faf7ce; }
+  .sess.full { opacity: .55; cursor: not-allowed; }
+  .sess.full .l { color: #ffd0d0; }
+  .sess:has(input:checked) { border-color: #faf7ce; border-width: 2px; background: #2c4687; }
+  .ack { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; font-size: 15px; color: #fff; cursor: pointer; }
+  .ack input { width: 22px; height: 22px; margin-top: 1px; accent-color: #faf7ce; flex: none; }
   .trap { position: absolute; left: -9999px; height: 0; overflow: hidden; }
-  button.go { width: 100%; min-height: 56px; margin-top: 22px; border: 0; border-radius: 14px; background: #f5c16c; color: #1b1035; font-size: 18px; font-weight: 800; letter-spacing: .5px; cursor: pointer; }
-  button.go[disabled] { opacity: .6; cursor: progress; }
+  button.go { width: 100%; min-height: 56px; margin-top: 22px; border: 0; border-radius: 14px; background: #faf7ce; color: #1d2f57; font-size: 18px; font-weight: 800; letter-spacing: .5px; cursor: pointer; }
+  button.go[disabled] { opacity: .65; cursor: progress; }
   #msg { margin-top: 14px; font-size: 15px; text-align: center; min-height: 22px; }
-  #msg.err { color: #ff9c9c; }
-  #msg.wait { color: #f5c16c; }
-  .ticket { background: #1b1035; border: 1px solid #33255c; border-radius: 18px; text-align: center; margin: 0 auto 18px; max-width: 360px; overflow: hidden; }
+  #msg.err { color: #ffe1e1; font-weight: 600; }
+  #msg.wait { color: #faf7ce; }
+
+  .ticket { background: #3f5fa3; border: 1px solid #86a7de; border-radius: 18px; text-align: center; margin: 0 auto 18px; max-width: 360px; overflow: hidden; }
   .ticket .top { padding: 26px 20px 6px; }
-  .ticket .ttl { font: 700 34px/1.05 Georgia, serif; letter-spacing: 6px; margin-top: 10px; }
+  .eyebrow { font: 700 11px Arial, sans-serif; letter-spacing: 5px; color: #faf7ce; }
+  .ticket .ttl { font: 400 40px/1.05 "Poiret One", "Century Gothic", Georgia, serif; letter-spacing: 6px; margin-top: 10px; color: #faf7ce; }
+  .ticket .art { font-size: 13px; letter-spacing: 2px; font-weight: 700; margin-top: 6px; }
   .ticket .ses { font-size: 17px; font-weight: 700; margin-top: 14px; }
-  .ticket .adm { font-size: 14px; color: #f5c16c; margin-top: 4px; }
+  .ticket .drs { font-size: 13px; color: #e3ecfb; margin-top: 2px; }
+  .ticket .adm { font-size: 14px; color: #faf7ce; margin-top: 4px; }
   .ticket .qr { display: inline-block; background: #fff; border-radius: 14px; padding: 6px; margin: 16px 0 12px; }
   .ticket .qr img { display: block; width: 220px; height: 220px; }
   .ticket .id { font-size: 16px; font-weight: 700; letter-spacing: 2px; }
-  .ticket .by { font-size: 14px; color: #cbbfe6; margin: 4px 0 16px; }
-  .ticket .foot { border-top: 2px dashed #4a3a78; padding: 14px 18px 18px; font-size: 13px; color: #cbbfe6; }
-  .ticket .foot a { color: #f5c16c; }
-  .done-h { text-align: center; margin: 4px 0 18px; }
+  .ticket .by { font-size: 14px; color: #e3ecfb; margin: 4px 0 16px; }
+  .ticket .foot { border-top: 2px dashed #a9c3ea; padding: 14px 18px 18px; font-size: 13px; color: #e3ecfb; }
+  .done-h { text-align: center; margin: 26px 0 18px; }
   .done-h h2 { font-size: 24px; }
-  .done-h p { color: #cbbfe6; margin: 6px 0 0; font-size: 15px; }
-  footer { text-align: center; color: #7f739f; font-size: 12px; margin-top: 28px; }
+  .done-h p { color: #fff; margin: 6px 0 0; font-size: 15px; }
+  footer { text-align: center; color: #eef3fb; font-size: 12.5px; margin-top: 30px; line-height: 1.7; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="eyebrow">LIVE IN SYDNEY</div>
-    <h1>SOUL<br>WALK</h1>
-    <div class="rule"></div>
-    <div class="where"><b>Collider (Flex by ISPT)</b><br>477 Pitt Street, Haymarket NSW 2000<br>Friday 5 and Saturday 6 February 2027<br>
-      <a id="map" href="https://www.google.com/maps/search/?api=1&query=Collider+477+Pitt+Street+Haymarket+NSW+2000" target="_blank" rel="noopener">Open in Google Maps</a></div>
+  <img id="poster" src="poster.jpg" alt="Soul Walk poster: Vicky Fung, an interactive music and mind experience. The Collider, 477 Pitt Street, Sydney. 5 February 2027, 7:00 to 8:30 PM. 6 February 2027, 3:00 to 4:30 PM and 6:00 to 7:30 PM. Exhibition opens 45 minutes before."
+       onload="document.body.classList.add('has-poster')" onerror="this.remove()">
+
+  <header class="hero">
+    <h1 class="title">S<span class="sun" aria-hidden="true"></span>UL<br>WALK</h1>
+    <div class="artist">VICKY FUNG</div>
+    <div class="tag">an interactive music &amp; mind experience</div>
   </header>
+
+  <div class="facts">
+    <div><b>THE COLLIDER</b>, 477 Pitt Street, Sydney NSW 2000 &middot;
+      <a href="https://www.google.com/maps/search/?api=1&query=The+Collider+477+Pitt+Street+Sydney+NSW+2000" target="_blank" rel="noopener">Map</a></div>
+    <div class="row"><b>FRI 5 FEB 2027</b> &nbsp;7:00 to 8:30 PM</div>
+    <div class="row"><b>SAT 6 FEB 2027</b> &nbsp;3:00 to 4:30 PM &middot; 6:00 to 7:30 PM</div>
+    <div class="row">Exhibition opens 45 minutes before each session.</div>
+  </div>
 
   <form id="form" class="card" novalidate onsubmit="return send(event)">
     <h2>Register for your tickets</h2>
@@ -102,12 +133,12 @@
     <div class="done-h"><h2 id="doneTitle">You're in</h2><p id="doneSub"></p></div>
     <div id="tickets"></div>
     <div class="card" style="text-align:center">
-      <p class="sub" style="margin:0 0 12px">Keep this page open or take a screenshot. Each guest shows their own QR code at the door.</p>
+      <p class="sub" style="margin:0 0 12px">Keep this page open or take a screenshot. Each guest shows their own QR code at the door. The exhibition opens 45 minutes before your session.</p>
       <button class="go" style="margin-top:0" type="button" onclick="again()">Register another group</button>
     </div>
   </section>
 
-  <footer>Presented by ArtSpring International</footer>
+  <footer>Supported by the Hong Kong Economic and Trade Office, Sydney<br>Organized by ArtSpring International Limited</footer>
 </div>
 
 <script>
@@ -122,6 +153,9 @@
   }
 
   function say(cls, text) { $('msg').className = cls; $('msg').textContent = text; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function sessionOf(name) { var list = info ? info.sessions : []; for (var i = 0; i < list.length; i++) if (list[i].name === name) return list[i]; return null; }
+  function whenText(s) { var p = s.name.split(', '); return (p[1] || s.name) + (s.ends ? ' to ' + s.ends : ''); }
 
   function loadInfo(keep) {
     return api({ action: 'info' }).then(function (r) {
@@ -129,15 +163,15 @@
       info = r;
       var chosen = keep ? picked() : '';
       var box = $('sessions'); box.textContent = '';
-      r.sessions.forEach(function (s, i) {
-        var lab = document.createElement('label');
-        lab.className = 'sess' + (s.left <= 0 ? ' full' : s.left <= 20 ? ' low' : '');
+      r.sessions.forEach(function (s) {
+        var lab = el('label', 'sess' + (s.left <= 0 ? ' full' : s.left <= 20 ? ' low' : ''));
         var inp = document.createElement('input');
         inp.type = 'radio'; inp.name = 'show'; inp.value = s.name; inp.disabled = s.left <= 0;
         if (s.name === chosen && s.left > 0) inp.checked = true;
-        var n = document.createElement('span'); n.className = 'n'; n.textContent = s.name;
-        var l = document.createElement('span'); l.className = 'l';
-        l.textContent = s.left <= 0 ? 'Full' : s.left <= 20 ? s.left + ' left' : 'Available';
+        var n = el('span', 'n');
+        n.appendChild(el('b', '', s.name.split(', ')[0]));
+        n.appendChild(el('span', '', whenText(s) + (s.doors ? ' \u00b7 Exhibition opens ' + s.doors : '')));
+        var l = el('span', 'l', s.left <= 0 ? 'Full' : s.left <= 20 ? s.left + ' left' : 'Available');
         lab.appendChild(inp); lab.appendChild(n); lab.appendChild(l); box.appendChild(lab);
       });
       var q = $('qty'), was = q.value; q.textContent = '';
@@ -172,17 +206,18 @@
     return false;
   }
 
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
-
   function showTickets(r, email) {
+    var s = sessionOf(r.show) || { name: r.show };
     var box = $('tickets'); box.textContent = '';
     r.ids.forEach(function (id, i) {
       var t = el('div', 'ticket');
       var top = el('div', 'top');
       top.appendChild(el('div', 'eyebrow', 'E-TICKET ' + (i + 1) + ' OF ' + r.ids.length));
       top.appendChild(el('div', 'ttl', 'SOUL WALK'));
-      top.appendChild(el('div', 'ses', r.show));
-      top.appendChild(el('div', 'adm', 'Admits one · Free seating'));
+      top.appendChild(el('div', 'art', 'VICKY FUNG'));
+      top.appendChild(el('div', 'ses', s.name.split(', ')[0] + ', ' + whenText(s)));
+      if (s.doors) top.appendChild(el('div', 'drs', 'Exhibition opens ' + s.doors));
+      top.appendChild(el('div', 'adm', 'Admits one \u00b7 Free seating'));
       var qr = el('div', 'qr'); var img = new Image();
       img.alt = 'QR ticket ' + id; img.width = 220; img.height = 220;
       img.src = 'https://quickchart.io/qr?size=440&margin=4&text=' + encodeURIComponent(id);
@@ -191,25 +226,26 @@
       top.appendChild(el('div', 'by', 'Booked by ' + r.name));
       t.appendChild(top);
       var foot = el('div', 'foot');
-      foot.appendChild(el('b', '', info ? info.venue : 'Collider')); foot.appendChild(el('br'));
+      foot.appendChild(el('b', '', info ? info.venue : 'The Collider')); foot.appendChild(el('br'));
       foot.appendChild(document.createTextNode(info ? info.address : '')); foot.appendChild(el('br'));
       foot.appendChild(document.createTextNode('This QR code admits one person and can be scanned once.'));
       t.appendChild(foot);
       box.appendChild(t);
     });
-    $('doneTitle').textContent = r.ids.length > 1 ? 'You’re in. Here are your ' + r.ids.length + ' tickets' : 'You’re in. Here is your ticket';
+    var many = r.ids.length > 1;
+    $('doneTitle').textContent = many ? 'You\u2019re in. Here are your ' + r.ids.length + ' tickets' : 'You\u2019re in. Here is your ticket';
     $('doneSub').textContent = r.emailed
-      ? 'We have also emailed them to ' + email + '. Check your spam folder if you do not see the email.'
+      ? 'We have also emailed ' + (many ? 'them' : 'it') + ' to ' + email + '. Check your spam folder if you do not see the email.'
       : 'We could not send the email to ' + email + ', so please screenshot this page now.';
     $('form').hidden = true; $('done').hidden = false;
-    window.scrollTo(0, 0);
+    $('done').scrollIntoView();
   }
 
   function again() {
     $('done').hidden = true; $('form').hidden = false; say('', '');
     $('ack').checked = false;
     loadInfo(false);
-    window.scrollTo(0, 0);
+    $('form').scrollIntoView();
   }
 
   loadInfo(false);
