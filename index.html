@@ -82,6 +82,8 @@
   .done-h p { color: #fff; margin: 6px 0 0; font-size: 15px; }
   footer { text-align: center; color: #eef3fb; font-size: 12.5px; margin-top: 30px; line-height: 1.7; }
   [hidden] { display: none !important; }
+  #snd { position: fixed; right: 14px; bottom: 14px; z-index: 50; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #faf7ce; color: #3f5fa3; font-size: 24px; line-height: 52px; padding: 0; cursor: pointer; box-shadow: 0 3px 12px rgba(0,0,0,.3); }
+  #snd.off { opacity: .8; }
 </style>
 </head>
 <body>
@@ -250,6 +252,39 @@
   }
 
   loadInfo(false);
+</script>
+<audio id="bgm" src="soul-walk-audio.mp3" loop preload="auto"></audio>
+<button id="snd" class="off" type="button" aria-label="Turn music on" aria-pressed="false">🔇</button>
+<script>
+  (function () {
+    var a = document.getElementById('bgm'), b = document.getElementById('snd');
+    var wanted = true, events = ['pointerdown', 'touchend', 'click', 'keydown'];
+    a.volume = 0.7;
+    function show() {
+      var on = !a.paused;
+      b.textContent = on ? '\uD83D\uDD0A' : '\uD83D\uDD07';
+      b.className = on ? '' : 'off';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', on ? 'Turn music off' : 'Turn music on');
+    }
+    function start() { if (!wanted) return; var p = a.play(); if (p && p.catch) p.catch(function () {}); }
+    function first(e) {
+      if (e.target === b) return;
+      if (!a.paused || !wanted) { stopWaiting(); return; }
+      start();
+    }
+    function stopWaiting() { events.forEach(function (n) { document.removeEventListener(n, first, true); }); }
+    a.addEventListener('play', function () { stopWaiting(); show(); });
+    a.addEventListener('pause', show);
+    b.addEventListener('click', function () {
+      if (a.paused) { wanted = true; start(); } else { wanted = false; a.pause(); }
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) a.pause(); else if (wanted && a.currentTime > 0) start();
+    });
+    events.forEach(function (n) { document.addEventListener(n, first, true); });
+    start();
+  })();
 </script>
 </body>
 </html>
